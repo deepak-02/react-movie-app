@@ -1,0 +1,70 @@
+.favorites {
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.favorites h2 {
+  margin-bottom: 3rem;
+  text-align: center;
+  font-size: 2.8rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--bg-surface-light);
+  border: var(--glass-border);
+  border-radius: 20px;
+  margin: 3rem auto;
+  max-width: 600px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.favorites-empty::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-tertiary), var(--accent-primary));
+}
+
+.favorites-empty h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  color: var(--accent-tertiary);
+  font-family: var(--font-heading);
+}
+
+.favorites-empty p {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Animation for new favorites being added */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.movies-grid > * {
+  animation: fadeInScale 0.5s ease-out forwards;
+}
